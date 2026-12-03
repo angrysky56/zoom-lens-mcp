@@ -1,0 +1,29 @@
+[project]
+name = "zoom-lens-mcp"
+version = "0.1.0"
+description = "MCP server that lets Claude zoom into big local images at full resolution"
+readme = "README.md"
+authors = [
+    { name = "Tyler Blaine Hall", email = "113643118+angrysky56@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "mcp>=2.3",
+    "pillow>=12",
+]
+
+[project.scripts]
+zoom-lens-mcp = "zoom_lens_mcp.server:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
